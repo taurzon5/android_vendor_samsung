@@ -16,10 +16,11 @@
 
 LOCAL_PATH := $(call my-dir)
 
-ifneq ($(filter j1xlte j2lte on5ltetmo,$(TARGET_DEVICE)),)
+ifneq ($(filter gteslte j1xlte j2lte on5ltetmo,$(TARGET_DEVICE)),)
 
 include $(CLEAR_VARS)
 LOCAL_MODULE := libGLES_mali
+LOCAL_CHECK_ELF_FILES := false
 LOCAL_MODULE_OWNER := samsung
 LOCAL_SRC_FILES := proprietary/vendor/lib/egl/libGLES_mali.so
 LOCAL_MODULE_TAGS := optional

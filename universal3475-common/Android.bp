@@ -19,3 +19,142 @@
 soong_namespace {
 }
 
+
+cc_prebuilt_binary {
+    name: "gpsd",
+    owner: "samsung",
+    srcs: ["proprietary/vendor/bin/gpsd"],
+    compile_multilib: "32",
+    check_elf_files: false,
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "gps.universal3475",
+    owner: "samsung",
+    srcs: ["proprietary/lib/hw/gps.universal3475.so"],
+    compile_multilib: "32",
+    check_elf_files: false,
+    prefer: true,
+    strip: { none: true },
+    relative_install_path: "hw",
+}
+
+cc_prebuilt_library_shared {
+    name: "libaptX_encoder",
+    owner: "samsung",
+    srcs: ["proprietary/lib/libaptX_encoder.so"],
+    compile_multilib: "32",
+    check_elf_files: false,
+    prefer: true,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "libfloatingfeature",
+    owner: "samsung",
+    srcs: ["proprietary/lib/libfloatingfeature.so"],
+    compile_multilib: "32",
+    check_elf_files: false,
+    prefer: true,
+    strip: { none: true },
+}
+
+
+cc_prebuilt_library_shared {
+    name: "liboemcrypto",
+    owner: "samsung",
+    srcs: ["proprietary/lib/liboemcrypto.so"],
+    compile_multilib: "32",
+    check_elf_files: false,
+    prefer: true,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "libprotobuf-cpp-fl26",
+    owner: "samsung",
+    srcs: ["proprietary/lib/libprotobuf-cpp-fl26.so"],
+    compile_multilib: "32",
+    check_elf_files: false,
+    prefer: true,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "libhdcp2",
+    owner: "samsung",
+    srcs: ["proprietary/lib/libhdcp2.so"],
+    compile_multilib: "32",
+    check_elf_files: false,
+    prefer: true,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "libstagefright_hdcp",
+    owner: "samsung",
+    srcs: ["proprietary/lib/libstagefright_hdcp.so"],
+    compile_multilib: "32",
+    check_elf_files: false,
+    prefer: true,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "libwrappergps",
+    owner: "samsung",
+    srcs: ["proprietary/lib/libwrappergps.so"],
+    compile_multilib: "32",
+    check_elf_files: false,
+    prefer: true,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "libstlport",
+    owner: "samsung",
+    srcs: ["proprietary/lib/libstlport.so"],
+    compile_multilib: "32",
+    check_elf_files: false,
+    prefer: true,
+    strip: { none: true },
+}
+
+
+cc_prebuilt_library_shared {
+    name: "libdrmclearkeyplugin",
+    owner: "samsung",
+    srcs: ["proprietary/vendor/lib/mediadrm/libdrmclearkeyplugin.so"],
+    compile_multilib: "32",
+    check_elf_files: false,
+    prefer: true,
+    strip: { none: true },
+    relative_install_path: "mediadrm",
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libwvdrmengine",
+    owner: "samsung",
+    srcs: ["proprietary/vendor/lib/mediadrm/libwvdrmengine.so"],
+    compile_multilib: "32",
+    check_elf_files: false,
+    prefer: true,
+    strip: { none: true },
+    relative_install_path: "mediadrm",
+    soc_specific: true,
+}
+
+// The stock libhwjpeg: the stock camera HAL needs its ExynosJpegEncoder/ExynosJpegBase ABI,
+// which the source-built libhwjpeg does not export.
+cc_prebuilt_library_shared {
+    name: "libhwjpeg",
+    owner: "samsung",
+    srcs: ["proprietary/lib/libhwjpeg.so"],
+    compile_multilib: "32",
+    check_elf_files: false,
+    prefer: true,
+    strip: { none: true },
+}
