@@ -9,7 +9,6 @@ December 2026. taurzon5 set the goals and tested on a Samsung SM-T377W (`gteslte
 - `gteslte/`: new. The build files for the SM-T377W: which Samsung files go into the ROM and how.
 - `universal3475-common/`: knows `gteslte`. The GPS, DRM, HDCP and other libraries are now build modules (`Android.bp`) instead of
   plain copies.
-- The other devices (`j1xlte`, `j2lte`, `on5ltetmo`) are as before, but use the changed common files. This was not built for them.
 
 ## Decisions
 
@@ -22,7 +21,10 @@ December 2026. taurzon5 set the goals and tested on a Samsung SM-T377W (`gteslte
 
 - An earlier Android 11 build with these files runs on the tablet.
 - Checked again on 24 December 2026: the script puts all files in place in a fresh source tree. A ROM was not built from it yet.
-- An early version of these branches had removed the build files of `on5ltetmo` by mistake. They are back, unchanged.
+
+**Other devices are not supported here.** The files of `j1xlte`, `j2lte` and `on5ltetmo` are kept unchanged from Exynos3475, but only
+`gteslte` is built and tested. The common files were changed for it, so builds for the others may fail, and fixing them is not part
+of this work. An early version of these branches had removed the build files of `on5ltetmo` by mistake; they are back.
 
 The story of the whole port, with its decisions, tests and open points, is in the
 [device tree](https://github.com/taurzon5/android_device_samsung_gteslte/blob/lineage-19.1/CLAUDE_SUMMARY.md).
